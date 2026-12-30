@@ -12,14 +12,14 @@
 import streamlit as st
 import pandas as pd
 import numpy as np
-import joblib
 from sklearn.datasets import load_iris
+from sklearn.ensemble import RandomForestClassifier
 import matplotlib.pyplot as plt
 import seaborn as sns
 
 # Load model and dataset
-model = joblib.load("iris_model.joblib")
 iris = load_iris()
+model = RandomForestClassifier(random_state=42).fit(load_iris().data, load_iris().target)
 df = pd.DataFrame(iris.data, columns=iris.feature_names)
 df["species"] = pd.Categorical.from_codes(iris.target, iris.target_names)
 
